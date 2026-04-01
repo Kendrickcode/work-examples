@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Englewood Commons — 9% LIHTC Development Pro Forma</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1e35;
+  --navy-mid: #152b4a;
+  --navy-light: #1e3a5f;
+  --gold: #c9a84c;
+  --gold-light: #e2c47a;
+  --gold-pale: rgba(201,168,76,0.12);
+  --white: #f8f6f1;
+  --text: #e8e4db;
+  --muted: #8a9ab5;
+  --border: rgba(201,168,76,0.2);
+  --card-bg: rgba(21,43,74,0.6);
+  --green: #7dc85a;
+  --red: #e07070;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 90%, rgba(30,58,95,0.8) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Back link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: .04em;
+  margin-bottom: 32px;
+  transition: color .2s;
+}
+.back-link:hover { color: var(--gold); }
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp .8s ease forwards;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.gold-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 24px auto 0;
+  opacity: 0.6;
+}
+
+/* Download button */
+.download-row {
+  text-align: center;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp .6s ease .2s forwards;
+}
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold-pale);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  padding: 10px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+.download-btn:hover {
+  background: rgba(201,168,76,0.2);
+  border-color: var(--gold);
+}
+
+/* Metrics row */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp .6s ease .3s forwards;
+}
+.metric {
+  background: var(--card-bg);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+.metric-label {
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.metric-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--white);
+}
+.metric-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Section */
+.section {
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp .6s ease forwards;
+}
+.section:nth-child(1) { animation-delay: .35s; }
+.section:nth-child(2) { animation-delay: .4s; }
+.section:nth-child(3) { animation-delay: .45s; }
+.section:nth-child(4) { animation-delay: .5s; }
+.section:nth-child(5) { animation-delay: .55s; }
+.section:nth-child(6) { animation-delay: .6s; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid var(--border);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+th {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+th.right, td.right { text-align: right; }
+td {
+  padding: 9px 14px;
+  border-bottom: 0.5px solid rgba(201,168,76,0.08);
+  color: var(--text);
+  font-weight: 300;
+  white-space: nowrap;
+}
+tr.total td {
+  font-weight: 500;
+  color: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+tr.subtotal td {
+  font-weight: 400;
+  color: var(--gold-light);
+}
+td.indent { padding-left: 28px; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.ami { font-size: 11px; color: var(--muted); }
+td.green { color: var(--green); }
+td.gold-text { color: var(--gold); }
+
+/* Sensitivity grid */
+.sens-table th.base, .sens-table td.base {
+  background: rgba(201,168,76,0.08);
+}
+
+/* Note */
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* Footer */
+footer {
+  margin-top: 48px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp .8s ease .7s forwards;
+}
+.footer-rule { width: 100%; height: 0.5px; background: var(--border); margin-bottom: 24px; }
+.footer-text { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.footer-name { color: var(--gold); font-weight: 500; }
+
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+@media print {
+  body { background: #fff; color: #222; }
+  header, footer, .section, .metrics, .download-row { opacity: 1; animation: none; transform: none; }
+  .card-bg, .metric { background: #f9f9f9; border-color: #ccc; }
+  h1, .metric-value, .section-title, tr.total td { color: #111; }
+  .eyebrow, .metric-label, .footer-name, th { color: #8b7332; }
+  .subtitle, .muted, td, .note, .footer-text, .metric-sub { color: #555; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <a class="back-link" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    Back to Work Examples
+  </a>
+
+  <header>
+    <div class="eyebrow">9% LIHTC Development Pro Forma</div>
+    <h1>Englewood Commons</h1>
+    <p class="subtitle">Mixed-Income Multifamily &nbsp;|&nbsp; Atlanta, GA (AHA-Owned Site) &nbsp;|&nbsp; 120 Units &nbsp;|&nbsp; FY2026 Application</p>
+    <div class="gold-rule"></div>
+  </header>
+
+  <div class="download-row">
+    <a class="download-btn" href="Englewood_Commons_LIHTC_ProForma.xlsx" download>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Full Excel Model
+    </a>
+  </div>
+
+  <!-- Key Metrics -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">Total Dev Cost</div>
+      <div class="metric-value">$30.4M</div>
+      <div class="metric-sub">$253,208 / unit</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">LIHTC Equity</div>
+      <div class="metric-value">$16.2M</div>
+      <div class="metric-sub">53.2% of TDC</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Year 1 NOI</div>
+      <div class="metric-value">$1.04M</div>
+      <div class="metric-sub">3.4% dev yield</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Year 1 DSCR</div>
+      <div class="metric-value">1.41x</div>
+      <div class="metric-sub">Min covenant 1.20x</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Annual Credit</div>
+      <div class="metric-value">$1.84M</div>
+      <div class="metric-sub">$18.4M over 10 years</div>
+    </div>
+  </div>
+
+  <div class="sections">
+
+  <!-- Unit Mix -->
+  <div class="section">
+    <div class="section-title">Unit Mix &amp; Rent Schedule</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Unit Type</th><th class="right">Units</th><th class="right">Monthly Rent</th><th>AMI Level</th><th class="right">Annual Income</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="indent">Market Rate 1BR</td><td class="num">24</td><td class="num">$1,400</td><td class="ami">Market Rate</td><td class="num">$403,200</td></tr>
+          <tr><td class="indent">Market Rate 2BR</td><td class="num">12</td><td class="num">$1,750</td><td class="ami">Market Rate</td><td class="num">$252,000</td></tr>
+          <tr><td class="indent">60% AMI 1BR</td><td class="num">24</td><td class="num">$1,050</td><td class="ami">60% AMI</td><td class="num">$302,400</td></tr>
+          <tr><td class="indent">60% AMI 2BR</td><td class="num">24</td><td class="num">$1,260</td><td class="ami">60% AMI</td><td class="num">$362,880</td></tr>
+          <tr><td class="indent">50% AMI 1BR</td><td class="num">18</td><td class="num">$875</td><td class="ami">50% AMI</td><td class="num">$189,000</td></tr>
+          <tr><td class="indent">30% AMI 1BR</td><td class="num">12</td><td class="num">$525</td><td class="ami">30% AMI</td><td class="num">$75,600</td></tr>
+          <tr><td class="indent">30% AMI 2BR</td><td class="num">6</td><td class="num">$630</td><td class="ami">30% AMI</td><td class="num">$45,360</td></tr>
+          <tr class="total"><td>Total / Weighted Avg</td><td class="num">120</td><td class="num">$1,132</td><td class="ami">84 of 120 affordable</td><td class="num">$1,630,440</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Capital Stack -->
+  <div class="section">
+    <div class="section-title">Capital Stack &mdash; Sources of Financing</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Source</th><th class="right">Amount</th><th class="right">% of TDC</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="indent">9% LIHTC Equity</td><td class="num">$16,157,988</td><td class="num">53.2%</td><td>Senior Equity</td></tr>
+          <tr><td class="indent">Permanent First Mortgage</td><td class="num">$10,200,000</td><td class="num">33.6%</td><td>Senior Debt</td></tr>
+          <tr><td class="indent">AHA Co-Investment</td><td class="num">$4,800,000</td><td class="num">15.8%</td><td>Subordinate</td></tr>
+          <tr><td class="indent">HOME Investment Partnership</td><td class="num">$2,000,000</td><td class="num">6.6%</td><td>Grant / Loan</td></tr>
+          <tr><td class="indent">Deferred Developer Fee</td><td class="num">$1,185,000</td><td class="num">3.9%</td><td>Deferred</td></tr>
+          <tr class="total"><td>Total Sources</td><td class="num">$34,342,988</td><td class="num">113.0%</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Sources & Uses Summary -->
+  <div class="section">
+    <div class="section-title">Total Development Costs (Uses)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cost Category</th><th class="right">Total</th><th class="right">Per Unit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="indent">Land / Site Acquisition</td><td class="num">$500,000</td><td class="num">$4,167</td></tr>
+          <tr><td class="indent">Hard Construction Costs</td><td class="num">$21,000,000</td><td class="num">$175,000</td></tr>
+          <tr><td class="indent">GC Overhead &amp; Profit</td><td class="num">$1,050,000</td><td class="num">$8,750</td></tr>
+          <tr><td class="indent">Architecture &amp; Engineering</td><td class="num">$1,260,000</td><td class="num">$10,500</td></tr>
+          <tr><td class="indent">Environmental &amp; Geotech</td><td class="num">$150,000</td><td class="num">$1,250</td></tr>
+          <tr><td class="indent">Legal &amp; Title</td><td class="num">$180,000</td><td class="num">$1,500</td></tr>
+          <tr><td class="indent">Accounting &amp; Cost Cert</td><td class="num">$80,000</td><td class="num">$667</td></tr>
+          <tr><td class="indent">Developer Fee</td><td class="num">$2,800,000</td><td class="num">$23,333</td></tr>
+          <tr><td class="indent">Construction Interest</td><td class="num">$840,000</td><td class="num">$7,000</td></tr>
+          <tr><td class="indent">Construction Loan Origination</td><td class="num">$315,000</td><td class="num">$2,625</td></tr>
+          <tr><td class="indent">Permanent Loan Costs</td><td class="num">$200,000</td><td class="num">$1,667</td></tr>
+          <tr><td class="indent">Soft Cost Contingency</td><td class="num">$420,000</td><td class="num">$3,500</td></tr>
+          <tr><td class="indent">Hard Cost Contingency</td><td class="num">$1,050,000</td><td class="num">$8,750</td></tr>
+          <tr><td class="indent">Operating Reserve</td><td class="num">$360,000</td><td class="num">$3,000</td></tr>
+          <tr><td class="indent">Rent-Up Reserve</td><td class="num">$180,000</td><td class="num">$1,500</td></tr>
+          <tr class="total"><td>Total Development Cost</td><td class="num">$30,385,000</td><td class="num">$253,208</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LIHTC Equity Calc -->
+  <div class="section">
+    <div class="section-title">9% LIHTC Equity Calculation</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Step</th><th class="right">Amount / Rate</th></tr>
+        </thead>
+        <tbody>
+          <tr class="subtotal"><td colspan="2">Step 1: Eligible Basis</td></tr>
+          <tr><td class="indent">Total Development Cost</td><td class="num">$30,385,000</td></tr>
+          <tr><td class="indent">Less: Ineligible Costs</td><td class="num">($1,240,000)</td></tr>
+          <tr><td class="indent gold-text">Eligible Basis</td><td class="num gold-text">$29,145,000</td></tr>
+          <tr class="subtotal"><td colspan="2">Step 2: Qualified Basis</td></tr>
+          <tr><td class="indent">Applicable Fraction</td><td class="num">70.0%</td></tr>
+          <tr><td class="indent gold-text">Qualified Basis</td><td class="num gold-text">$20,401,500</td></tr>
+          <tr class="subtotal"><td colspan="2">Step 3: Annual Tax Credit</td></tr>
+          <tr><td class="indent">9% Credit Rate</td><td class="num">9.00%</td></tr>
+          <tr><td class="indent gold-text">Annual Tax Credit</td><td class="num gold-text">$1,836,135</td></tr>
+          <tr class="subtotal"><td colspan="2">Step 4: 10-Year Credit Stream</td></tr>
+          <tr><td class="indent gold-text">Total Credits</td><td class="num gold-text">$18,361,350</td></tr>
+          <tr class="subtotal"><td colspan="2">Step 5: Equity Proceeds</td></tr>
+          <tr><td class="indent">Equity Pricing</td><td class="num">$0.88 / $1</td></tr>
+          <tr class="total"><td>Gross LIHTC Equity</td><td class="num">$16,157,988</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Operating Pro Forma (Years 1-5) -->
+  <div class="section">
+    <div class="section-title">15-Year Operating Pro Forma (Years 1&ndash;5 shown)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th class="right">Year 1<br><span style="font-weight:300;font-size:9px;letter-spacing:0">2027</span></th><th class="right">Year 2<br><span style="font-weight:300;font-size:9px;letter-spacing:0">2028</span></th><th class="right">Year 3<br><span style="font-weight:300;font-size:9px;letter-spacing:0">2029</span></th><th class="right">Year 4<br><span style="font-weight:300;font-size:9px;letter-spacing:0">2030</span></th><th class="right">Year 5<br><span style="font-weight:300;font-size:9px;letter-spacing:0">2031</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Gross Potential Rent</td><td class="num">$1,630,440</td><td class="num">$1,671,201</td><td class="num">$1,712,981</td><td class="num">$1,755,806</td><td class="num">$1,799,701</td></tr>
+          <tr><td>Less: Vacancy (5%)</td><td class="num">($81,522)</td><td class="num">($83,560)</td><td class="num">($85,649)</td><td class="num">($87,790)</td><td class="num">($89,985)</td></tr>
+          <tr class="subtotal"><td>Effective Gross Income</td><td class="num">$1,548,918</td><td class="num">$1,587,641</td><td class="num">$1,627,332</td><td class="num">$1,668,015</td><td class="num">$1,709,716</td></tr>
+          <tr><td>Total Operating Expenses</td><td class="num">($505,513)</td><td class="num">($518,799)</td><td class="num">($532,468)</td><td class="num">($546,531)</td><td class="num">($561,000)</td></tr>
+          <tr class="total"><td>Net Operating Income</td><td class="num green">$1,043,405</td><td class="num green">$1,068,842</td><td class="num green">$1,094,864</td><td class="num green">$1,121,484</td><td class="num green">$1,148,716</td></tr>
+          <tr><td>Annual Debt Service</td><td class="num">($739,485)</td><td class="num">($739,485)</td><td class="num">($739,485)</td><td class="num">($739,485)</td><td class="num">($739,485)</td></tr>
+          <tr class="total"><td>Cash Flow After DS</td><td class="num green">$303,920</td><td class="num green">$329,357</td><td class="num green">$355,379</td><td class="num green">$381,999</td><td class="num green">$409,231</td></tr>
+          <tr><td>DSCR</td><td class="num gold-text">1.41x</td><td class="num gold-text">1.45x</td><td class="num gold-text">1.48x</td><td class="num gold-text">1.52x</td><td class="num gold-text">1.55x</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Full 15-year projection available in the downloadable Excel model. All formulas are live — change any input on the Assumptions tab and every downstream calculation updates automatically.</p>
+  </div>
+
+  <!-- Sensitivity -->
+  <div class="section">
+    <div class="section-title">Sensitivity Analysis &mdash; Year 1 NOI</div>
+    <div class="table-wrap">
+      <table class="sens-table">
+        <thead>
+          <tr><th>Rev Growth \ Vacancy &rarr;</th><th class="right">3.0%</th><th class="right">4.0%</th><th class="right base">5.0%</th><th class="right">6.0%</th><th class="right">7.0%</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.0%</td><td class="num">$1,051,580</td><td class="num">$1,036,805</td><td class="num base">$1,022,029</td><td class="num">$1,007,254</td><td class="num">$992,479</td></tr>
+          <tr><td>2.0%</td><td class="num">$1,066,130</td><td class="num">$1,051,205</td><td class="num base">$1,036,280</td><td class="num">$1,021,354</td><td class="num">$1,006,429</td></tr>
+          <tr><td class="gold-text">2.5% (base)</td><td class="num">$1,073,405</td><td class="num">$1,058,405</td><td class="num base gold-text">$1,043,405</td><td class="num">$1,028,405</td><td class="num">$1,013,404</td></tr>
+          <tr><td>3.0%</td><td class="num">$1,080,680</td><td class="num">$1,065,605</td><td class="num base">$1,050,530</td><td class="num">$1,035,455</td><td class="num">$1,020,379</td></tr>
+          <tr><td>4.0%</td><td class="num">$1,095,230</td><td class="num">$1,080,005</td><td class="num base">$1,064,780</td><td class="num">$1,049,555</td><td class="num">$1,034,330</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Gold cell = base case (2.5% revenue growth, 5.0% vacancy). Full sensitivity tables for financing gap and DSCR available in the Excel model.</p>
+  </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-rule"></div>
+    <p class="footer-text">Prepared by <span class="footer-name">Kendrick Andrew Clayborne</span> &nbsp;|&nbsp; Georgia Licensed Real Estate Broker &nbsp;|&nbsp; CAM Certified<br>Work Sample: Atlanta Housing Authority &nbsp;|&nbsp; April 2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
